@@ -132,7 +132,7 @@ p{margin:0 0 1em}
 
 /* ---------- confetes / efeitos ---------- */
 #confetes{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.confete{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;opacity:.55;animation:cair linear infinite}
+.confete{position:absolute;top:-20px;width:11px;height:15px;border-radius:3px;opacity:.85;animation:cair linear infinite}
 @keyframes cair{to{transform:translateY(110vh) rotate(540deg)}}
 body.sem-efeitos #confetes{display:none}
 body.sem-efeitos *{animation:none!important;transition:none!important}
@@ -311,16 +311,39 @@ body.sem-efeitos .deco{display:none}
 body.sem-efeitos .marca{background-size:100% 42%}
 
 /* ---------- animações ---------- */
-.revelar{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+.revelar{opacity:0;transform:translateY(70px) scale(.85) rotate(-3deg);transition:opacity .7s ease, transform .9s cubic-bezier(.2,1.5,.4,1)}
+.revelar:nth-child(even){transform:translateY(70px) scale(.85) rotate(3deg)}
 .revelar.visivel{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .revelar{opacity:1;transform:none}
-  #confetes{display:none}
-  .deco{display:none}
-  .marca{background-size:100% 42%}
-}
+body.sem-efeitos .revelar{opacity:1;transform:none}
+
+/* ---------- MODO FESTA (efeitos intensos) ---------- */
+#progresso{position:fixed;top:0;left:0;height:6px;width:0;z-index:150;background:linear-gradient(90deg,var(--vermelho),var(--amarelo),var(--verde),var(--azul),#8E24AA,var(--vermelho));background-size:200% 100%;animation:arco 2s linear infinite}
+@keyframes arco{to{background-position:200% 0}}
+#emojis{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.emo{position:absolute;bottom:-60px;font-size:2rem;opacity:.75;animation:emosobe linear infinite}
+@keyframes emosobe{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(30px,-30vh) rotate(20deg)}50%{transform:translate(-20px,-60vh) rotate(-15deg)}75%{transform:translate(25px,-90vh) rotate(15deg)}100%{transform:translate(0,-125vh) rotate(0)}}
+.brilho{position:fixed;pointer-events:none;z-index:400;font-size:18px;line-height:1;animation:brilhar .8s ease-out forwards}
+@keyframes brilhar{0%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}100%{transform:translate(-50%,calc(-50% + 40px)) scale(.2) rotate(180deg);opacity:0}}
+.hero h1 .letra{display:inline-block;animation:pular 2.4s ease-in-out infinite}
+@keyframes pular{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-6deg)}}
+.marca{background-image:linear-gradient(90deg,var(--amarelo),#FFD95A,var(--amarelo),#FF9F1C,var(--amarelo))!important;background-size:100% 42%;animation:marcar 1s .5s cubic-bezier(.6,0,.2,1) both}
+h2{text-shadow:3px 3px 0 var(--amarelo)}
+.sec-azul h2{text-shadow:3px 3px 0 var(--vermelho)}
+.btn-zap{animation:chacoalhar 3.5s ease-in-out infinite}
+.btn-zap:nth-of-type(2n){animation-delay:1.2s}
+@keyframes chacoalhar{0%,86%,100%{rotate:0deg}88%{rotate:-6deg}90%{rotate:6deg}92%{rotate:-5deg}94%{rotate:4deg}96%{rotate:-2deg}}
+.onda path{transform-origin:50% 100%;animation:ondular 3s ease-in-out infinite alternate}
+.onda-topo path{transform-origin:50% 0}
+@keyframes ondular{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
+.galeria .polaroid,.card{transform-style:preserve-3d;will-change:transform}
+.tag{animation:tagpop 3s ease-in-out infinite}
+@keyframes tagpop{0%,100%{rotate:0deg;scale:1}50%{rotate:-3deg;scale:1.06}}
+.logo-icon{animation:girar 8s linear infinite}
+@keyframes girar{to{rotate:360deg}}
+.chip{animation:flutuar 3s ease-in-out infinite}
+.chip:nth-child(2n){animation-delay:-1.5s}.chip:nth-child(3n){animation-delay:-.7s}
+@keyframes flutuar{0%,100%{translate:0 0}50%{translate:0 -8px}}
+body.sem-efeitos #emojis,body.sem-efeitos #progresso{display:none}
 </style>
 </head>
 <body>
@@ -328,6 +351,8 @@ body.sem-efeitos .marca{background-size:100% 42%}
 
 <!-- Confetes decorativos (desligáveis pelo botão "Efeitos") -->
 <div id="confetes" aria-hidden="true"></div>
+<div id="emojis" aria-hidden="true"></div>
+<div id="progresso" aria-hidden="true"></div>
 <button class="toggle-efeitos" id="toggleEfeitos" type="button" aria-pressed="true">✨ Efeitos ligados</button>
 
 <!-- ============ 1. HEADER ============ -->
@@ -790,25 +815,25 @@ body.sem-efeitos .marca{background-size:100% 42%}
   // Efeitos (confetes) liga/desliga, lembrando a escolha
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tog = document.getElementById("toggleEfeitos");
-  var salvo = null; try { salvo = localStorage.getItem("efeitos"); } catch(e){}
-  var ligado = salvo ? salvo === "on" : !reduz;
+  var salvo = null; try { salvo = localStorage.getItem("efeitos2"); } catch(e){}
+  var ligado = salvo ? salvo === "on" : true;
   function aplicar(){
     document.body.classList.toggle("sem-efeitos", !ligado);
     tog.textContent = ligado ? "✨ Efeitos ligados" : "Efeitos desligados";
     tog.setAttribute("aria-pressed", ligado);
   }
-  tog.addEventListener("click", function(){ ligado = !ligado; try{localStorage.setItem("efeitos", ligado?"on":"off");}catch(e){} aplicar(); });
+  tog.addEventListener("click", function(){ ligado = !ligado; try{localStorage.setItem("efeitos2", ligado?"on":"off");}catch(e){} aplicar(); });
   aplicar();
 
   // Confetes discretos
   var cores = ["#1E4FD8","#FFC21A","#E5262E","#1FA855","#8E24AA"];
   var box = document.getElementById("confetes");
-  for (var i=0;i<18;i++){
+  for (var i=0;i<45;i++){
     var c = document.createElement("span");
     c.className = "confete";
     c.style.left = Math.random()*100 + "%";
     c.style.background = cores[i % cores.length];
-    c.style.animationDuration = (9 + Math.random()*10) + "s";
+    c.style.animationDuration = (6 + Math.random()*8) + "s";
     c.style.animationDelay = (-Math.random()*18) + "s";
     if (i%3===0) c.style.borderRadius = "50%";
     box.appendChild(c);
@@ -816,7 +841,7 @@ body.sem-efeitos .marca{background-size:100% 42%}
 
   // Estouro de confete ao tocar nos botões e no coração
   function estouro(x,y){
-    if (!ligado || reduz) return;
+    if (!ligado) return;
     for (var k=0;k<16;k++){
       var d=document.createElement("span"); d.className="burst";
       d.style.left=x+"px"; d.style.top=y+"px"; d.style.background=cores[k%cores.length];
@@ -829,6 +854,76 @@ body.sem-efeitos .marca{background-size:100% 42%}
   document.addEventListener("click", function(e){
     var alvo = e.target.closest(".btn, .coracao, .flutuantes a, .filtro");
     if (alvo){ var r=alvo.getBoundingClientRect(); estouro(e.clientX || r.left+r.width/2, e.clientY || r.top+r.height/2); }
+    else if (e.clientX) estouro(e.clientX, e.clientY);
+  });
+
+  // ===== MODO FESTA =====
+  // Emojis subindo pela página
+  var emos = ["🎈","🎉","⭐","🎊","🪅","🎈","✨","🎁"];
+  var ebox = document.getElementById("emojis");
+  for (var j=0;j<12;j++){
+    var em=document.createElement("span"); em.className="emo"; em.textContent=emos[j%emos.length];
+    em.style.left=(Math.random()*95)+"%"; em.style.fontSize=(1.4+Math.random()*1.6)+"rem";
+    em.style.animationDuration=(12+Math.random()*14)+"s"; em.style.animationDelay=(-Math.random()*26)+"s";
+    ebox.appendChild(em);
+  }
+  // Letras do título pulando
+  var h1 = document.querySelector(".hero h1");
+  if (h1){
+    var no = h1.firstChild; // "Festas que viram"
+    if (no && no.nodeType===3){
+      var frag=document.createDocumentFragment(), k=0;
+      no.textContent.split("").forEach(function(ch){
+        if (ch===" "){ frag.appendChild(document.createTextNode(" ")); return; }
+        var sp=document.createElement("span"); sp.className="letra"; sp.textContent=ch;
+        sp.style.animationDelay=(k++*0.08)+"s"; frag.appendChild(sp);
+      });
+      h1.replaceChild(frag,no);
+    }
+  }
+  // Barra de progresso colorida
+  var barraP=document.getElementById("progresso");
+  var colag=document.querySelector(".colagem"), deco=document.querySelector(".deco");
+  var tic=false;
+  window.addEventListener("scroll", function(){
+    if (tic) return; tic=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+      barraP.style.width=(max>0? h.scrollTop/max*100:0)+"%";
+      if (ligado){
+        var y=window.scrollY;
+        if (colag) colag.style.translate="0 "+(y*-0.18)+"px";
+        if (deco) deco.style.translate="0 "+(y*0.35)+"px";
+      }
+      tic=false;
+    });
+  }, {passive:true});
+  // Rastro de brilho no cursor
+  var rastro=["✨","⭐","🌟","💫","🎉"], ult=0;
+  document.addEventListener("pointermove", function(e){
+    if (!ligado || e.pointerType!=="mouse") return;
+    var t=Date.now(); if (t-ult<45) return; ult=t;
+    var b=document.createElement("span"); b.className="brilho"; b.textContent=rastro[Math.floor(Math.random()*rastro.length)];
+    b.style.left=e.clientX+"px"; b.style.top=e.clientY+"px"; document.body.appendChild(b);
+    setTimeout(function(){ b.remove(); },820);
+  });
+  // Polaroids do topo seguem o mouse
+  if (colag){
+    document.querySelector(".hero").addEventListener("pointermove", function(e){
+      if (!ligado) return;
+      var r=colag.getBoundingClientRect(), dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height;
+      colag.style.transform="perspective(800px) rotateY("+(dx*14)+"deg) rotateX("+(-dy*14)+"deg)";
+    });
+    document.querySelector(".hero").addEventListener("pointerleave", function(){ colag.style.transform=""; });
+  }
+  // Inclinação 3D nos cards e fotos
+  document.querySelectorAll(".card, .galeria .polaroid").forEach(function(el){
+    el.addEventListener("pointermove", function(e){
+      if (!ligado || e.pointerType!=="mouse") return;
+      var r=el.getBoundingClientRect(), dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+      el.style.transform="perspective(700px) rotateY("+(dx*18)+"deg) rotateX("+(-dy*18)+"deg) scale(1.04)";
+    });
+    el.addEventListener("pointerleave", function(){ el.style.transform=""; });
   });
 
   // Revelar ao rolar

@@ -312,7 +312,6 @@ footer{margin-top:-1px}
 .header{border-bottom:0;box-shadow:0 6px 24px rgba(42,22,64,.12)}
 .hero{background:
   radial-gradient(circle at 8% 20%,rgba(229,38,46,.16) 0 120px,transparent 121px),
-  radial-gradient(circle at 92% 12%,rgba(30,79,216,.16) 0 160px,transparent 161px),
   radial-gradient(circle at 55% 95%,rgba(255,194,26,.28) 0 180px,transparent 181px),
   radial-gradient(circle at 85% 80%,rgba(31,168,85,.15) 0 110px,transparent 111px),var(--creme)}
 .tag{border:0;color:#fff;background:var(--vermelho);box-shadow:0 4px 0 rgba(42,22,64,.25)}
@@ -390,6 +389,10 @@ h2{text-shadow:3px 3px 0 var(--amarelo)}
 .chip{animation:flutuar 3s ease-in-out infinite}
 .chip:nth-child(2n){animation-delay:-1.5s}.chip:nth-child(3n){animation-delay:-.7s}
 @keyframes flutuar{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hero-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.hero-logo{flex:none;width:clamp(120px,30vw,190px);height:auto;aspect-ratio:1;box-sizing:border-box;padding:10px;margin:-10px 0 -6px;border-radius:50%;background:radial-gradient(circle,#fff 0 55%,rgba(30,79,216,.18) 56%);animation:balancar 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(42,22,64,.18))}
+body.sem-efeitos .hero-logo{animation:none}
+@media (min-width:900px){.hero-logo{width:170px;margin-bottom:-34px}}
 body.sem-efeitos #emojis,body.sem-efeitos #progresso{display:none}
 </style>
 </head>
@@ -434,7 +437,10 @@ body.sem-efeitos #emojis,body.sem-efeitos #progresso{display:none}
   <div class="deco" aria-hidden="true"><span class="balao b1"></span><span class="balao b2"></span><span class="balao b3"></span><span class="balao b4"></span><span class="foguete">🚀</span></div>
   <div class="wrap hero-grid">
     <div class="revelar">
-      <span class="tag">RECREAÇÃO INFANTIL</span>
+      <div class="hero-topo">
+        <span class="tag">RECREAÇÃO INFANTIL</span>
+        <img class="hero-logo" src="img/logo-foguete.webp" alt="Logo da Foguete da Alegria Recreação e Eventos" width="604" height="604" loading="eager" decoding="async">
+      </div>
       <h1>Festas que viram<br><span class="marca">momentos inesquecíveis</span></h1>
       <p class="sub">Somos a Foguete da Alegria. Levamos brincadeiras, gincanas e muita alegria para a festa do seu filho, em São Paulo e na Grande SP.</p>
       <div class="hero-btns">

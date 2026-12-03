@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tio Dudu | Recreação infantil em São Paulo</title>
+<meta name="description" content="Tio Dudu (Carlos Eduardo), professor de Educação Física e recreador infantil. Recreação para festas infantis, colônia de férias, eventos empresariais e casamentos em São Paulo e na Grande SP.">
+<meta name="theme-color" content="#1E4FD8">
+<link rel="canonical" href="https://tio-dudu-recreacao.vercel.app/"><!-- troque se usar outro domínio -->
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Tio Dudu | Recreação infantil em São Paulo">
+<meta property="og:description" content="Brincadeiras, gincanas e muita alegria para a festa do seu filho, em São Paulo e na Grande SP.">
+<meta property="og:url" content="https://tio-dudu-recreacao.vercel.app/">
+<!-- [PREENCHER] imagem de compartilhamento (1200x630, .jpg ou .webp) -->
+<meta property="og:image" content="https://tio-dudu-recreacao.vercel.app/img/og-tio-dudu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Schema.org LocalBusiness -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Tio Dudu – Recreação Infantil",
+  "alternateName": "Carlos Eduardo",
+  "description": "Recreação infantil para festas, colônia de férias, eventos empresariais e casamentos em São Paulo e na Grande SP.",
+  "telephone": "+55-11-98489-8877",
+  "url": "https://tio-dudu-recreacao.vercel.app/",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "São Paulo"},
+    {"@type": "AdministrativeArea", "name": "Grande São Paulo"}
+  ],
+  "sameAs": [
+    "https://www.instagram.com/recreadortiodudu/",
+    "https://www.instagram.com/foguetedaalegriarecre/"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --azul:#1E4FD8;      /* azul-royal */
+  --azul-esc:#163BA6;
+  --amarelo:#FFC21A;   /* amarelo-ouro */
+  --amarelo-esc:#D99A00;
+  --vermelho:#E5262E;
+  --vermelho-esc:#B3141B;
+  --verde:#1FA855;     /* WhatsApp */
+  --verde-esc:#14803F;
+  --texto:#2A1640;     /* roxo-escuro */
+  --texto-suave:#4B3A63;
+  --creme:#FFF9EC;
+  --creme-2:#FFF3D6;
+  --branco:#FFFFFF;
+  --borda:#2A1640;
+  --raio:22px;
+  --sombra-solida:0 5px 0 var(--borda);
+  --header-h:68px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+body{
+  margin:0;font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--texto);
+  background-color:var(--creme);
+  background-image:radial-gradient(rgba(42,22,64,.07) 1.6px, transparent 1.7px);
+  background-size:22px 22px;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.fredoka{font-family:"Fredoka","Nunito",sans-serif;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.8rem,5.5vw,2.7rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amarelo);padding:8px 14px;border-radius:12px;z-index:200;font-weight:800}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+/* ---------- marcador [PREENCHER] ---------- */
+.preencher{display:inline-block;background:#FFE6E7;color:var(--vermelho-esc);border:2px dashed var(--vermelho);border-radius:10px;padding:2px 8px;font-weight:800;font-size:.88em}
+
+/* ---------- botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.05rem;text-decoration:none;
+  padding:13px 24px;border-radius:999px;border:3px solid var(--borda);
+  background:var(--amarelo);color:var(--texto);box-shadow:var(--sombra-solida);
+  cursor:pointer;transition:transform .15s, box-shadow .15s;min-height:48px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--borda)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--borda)}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-vermelho{background:var(--vermelho);color:#fff}
+.btn-zap{background:var(--verde);color:#fff}
+.btn-branco{background:#fff}
+.btn-sm{padding:9px 16px;font-size:.95rem;min-height:42px}
+.btn-lg{padding:17px 32px;font-size:1.25rem}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- header ---------- */
+.header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:100;background:rgba(255,249,236,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--borda)}
+.header .wrap{display:flex;align-items:center;gap:10px;height:100%}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
+.logo-icon{width:42px;height:42px;border-radius:50%;background:var(--azul);border:3px solid var(--borda);display:grid;place-items:center;font-size:1.25rem;flex:none}
+.logo-txt{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.2rem;line-height:1.05;white-space:nowrap}
+.logo-txt small{display:block;font-family:"Nunito";font-weight:700;font-size:.72rem;color:var(--texto-suave);letter-spacing:.02em}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:3px solid var(--borda);background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 var(--borda);cursor:pointer;color:var(--texto);flex:none}
+.icon-btn svg{width:22px;height:22px}
+.header .btn-orc{padding:8px 12px;font-size:.9rem;min-height:40px}
+.header .curto{display:inline}.header .longo{display:none}
+@media (max-width:400px){.logo-txt small{display:none}.header .icon-btn{width:40px;height:40px}.logo-icon{width:38px;height:38px}}
+.menu{position:fixed;top:var(--header-h);left:0;right:0;background:var(--creme);border-bottom:3px solid var(--borda);padding:10px 16px 20px;display:none}
+.menu.aberto{display:block}
+.menu ul{list-style:none;margin:0 auto;padding:0;max-width:1140px}
+.menu a{display:block;padding:13px 6px;font-family:"Fredoka";font-weight:600;font-size:1.2rem;text-decoration:none;border-bottom:2px dashed rgba(42,22,64,.18)}
+.menu a:hover{color:var(--azul)}
+@media (min-width:640px){.header .btn-orc{padding:9px 16px;font-size:.95rem}.header .curto{display:none}.header .longo{display:inline}.logo-txt{font-size:1.35rem}}
+
+/* ---------- confetes / efeitos ---------- */
+#confetes{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.confete{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;opacity:.55;animation:cair linear infinite}
+@keyframes cair{to{transform:translateY(110vh) rotate(540deg)}}
+body.sem-efeitos #confetes{display:none}
+body.sem-efeitos *{animation:none!important;transition:none!important}
+.toggle-efeitos{position:fixed;left:12px;bottom:14px;z-index:90;font-family:"Nunito";font-weight:800;font-size:.8rem;background:#fff;border:2px solid var(--borda);border-radius:999px;padding:8px 13px;box-shadow:0 3px 0 var(--borda);cursor:pointer;color:var(--texto)}
+main,footer{position:relative;z-index:2}
+
+/* ---------- seções e ondas ---------- */
+section{position:relative;padding:64px 0}
+.sec-azul{background:var(--azul);color:#fff}
+.sec-amarela{background:var(--creme-2)}
+.onda{display:block;width:100%;height:46px;margin-bottom:-1px}
+.onda-topo{margin-top:-1px;margin-bottom:0}
+.tag{display:inline-block;font-family:"Fredoka";font-weight:600;letter-spacing:.12em;font-size:.82rem;background:#fff;border:2.5px solid var(--borda);border-radius:999px;padding:5px 14px;box-shadow:0 3px 0 var(--borda);margin-bottom:14px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 36px}
+.sec-head p{color:var(--texto-suave);font-size:1.08rem}
+.sec-azul .sec-head p{color:#E6ECFF}
+.sec-azul .tag{color:var(--texto)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:calc(var(--header-h) + 36px);padding-bottom:40px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,8.5vw,4rem);font-weight:700}
+.marca{position:relative;display:inline;background:linear-gradient(var(--amarelo),var(--amarelo)) no-repeat 0 88%/100% 42%;animation:marcar 1s .5s cubic-bezier(.6,0,.2,1) both;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .sub{font-size:1.13rem;color:var(--texto-suave);max-width:560px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0}
+.hero-info{display:flex;flex-wrap:wrap;gap:10px 20px;font-weight:800;font-size:.98rem}
+.hero-info a{text-decoration:none}
+.hero-info a:hover{text-decoration:underline}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+
+/* ---------- polaroids ---------- */
+.polaroid{background:#fff;padding:12px 12px 0;border:3px solid var(--borda);border-radius:6px;box-shadow:6px 7px 0 rgba(42,22,64,.9);margin:0}
+.polaroid .foto{aspect-ratio:1/1;width:100%;object-fit:cover;border-radius:3px;background:var(--creme-2)}
+.polaroid figcaption{font-family:"Fredoka";font-weight:600;text-align:center;padding:10px 4px 12px;font-size:1.05rem}
+/* espaço reservado bonito no lugar da foto */
+.ph{aspect-ratio:1/1;width:100%;display:grid;place-items:center;align-content:center;gap:6px;border-radius:3px;text-align:center;
+  background:repeating-linear-gradient(45deg,var(--creme-2) 0 14px,#FFEBC0 14px 28px);color:var(--texto-suave);font-weight:800;font-size:.85rem}
+.ph span:first-child{font-size:2.6rem;line-height:1}
+.ph.azul{background:repeating-linear-gradient(45deg,#E3EAFF 0 14px,#D3DEFF 14px 28px)}
+.ph.verm{background:repeating-linear-gradient(45deg,#FFE3E4 0 14px,#FFD2D4 14px 28px)}
+.colagem{position:relative;height:430px;max-width:470px;margin:0 auto;width:100%}
+.colagem .polaroid{position:absolute;width:58%}
+.colagem .p1{left:0;top:10px;transform:rotate(-6deg)}
+.colagem .p2{right:0;top:0;transform:rotate(5deg);z-index:2}
+.colagem .p3{left:21%;top:180px;transform:rotate(-2deg);z-index:3}
+.colagem .polaroid{transition:transform .25s}
+.colagem .polaroid:hover{transform:rotate(0) scale(1.04);z-index:5}
+@media (max-width:420px){.colagem{height:370px}.colagem .p3{top:150px}}
+
+/* ---------- sobre ---------- */
+.sobre-grid{display:grid;gap:40px;align-items:center}
+.sobre .polaroid{max-width:340px;margin:0 auto;transform:rotate(-3deg)}
+.lista-prova{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.lista-prova li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:3px solid var(--borda);border-radius:var(--raio);padding:14px 16px;box-shadow:0 4px 0 var(--borda)}
+.lista-prova .ic{font-size:1.7rem;line-height:1;flex:none}
+.lista-prova strong{font-family:"Fredoka";font-weight:600;font-size:1.1rem;display:block}
+@media (min-width:860px){.sobre-grid{grid-template-columns:.8fr 1.2fr}}
+
+/* ---------- cards genéricos ---------- */
+.grid-cards{display:grid;gap:22px}
+@media (min-width:640px){.grid-cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.grid-cards.g4{grid-template-columns:repeat(4,1fr)}.grid-cards.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;color:var(--texto);border:3px solid var(--borda);border-radius:var(--raio);padding:24px 20px;box-shadow:0 6px 0 var(--borda);display:flex;flex-direction:column}
+.card .emoji{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;border:3px solid var(--borda);margin-bottom:14px}
+.card p{color:var(--texto-suave)}
+.card .btn{margin-top:auto;align-self:flex-start}
+.bg-azul{background:#DCE5FF}.bg-amarelo{background:#FFEDB3}.bg-vermelho{background:#FFD6D8}.bg-verde{background:#D2F3DE}
+
+/* ---------- atividades ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:860px;margin:0 auto}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--texto);border:3px solid var(--borda);border-radius:999px;padding:10px 18px;font-family:"Fredoka";font-weight:600;font-size:1.05rem;box-shadow:0 4px 0 var(--borda)}
+.chip:nth-child(3n+1){background:#FFEDB3}.chip:nth-child(3n+2){background:#fff}.chip:nth-child(3n){background:#FFD6D8}
+.nota{text-align:center;margin-top:26px}
+
+/* ---------- pacotes ---------- */
+.pacote{text-align:center;align-items:center}
+.pacote .btn{align-self:center}
+.pacote .destaque-topo{font-family:"Fredoka";font-weight:700;font-size:1.4rem;margin-bottom:6px}
+.pacote ul{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:6px;font-weight:700}
+.pacote.popular{border-color:var(--borda);background:#FFF6D6;position:relative}
+.selo{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-family:"Fredoka";font-weight:600;font-size:.85rem;padding:4px 14px;border-radius:999px;border:2.5px solid var(--borda);white-space:nowrap}
+
+/* ---------- galeria ---------- */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+.filtro{font-family:"Fredoka";font-weight:600;font-size:1rem;padding:9px 18px;border-radius:999px;border:3px solid var(--borda);background:#fff;color:var(--texto);box-shadow:0 3px 0 var(--borda);cursor:pointer;min-height:44px}
+.filtro[aria-pressed="true"]{background:var(--amarelo)}
+.galeria{display:grid;gap:26px;grid-template-columns:1fr}
+@media (min-width:560px){.galeria{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.galeria{grid-template-columns:repeat(3,1fr)}}
+.galeria .polaroid{position:relative}
+.galeria .item:nth-child(odd) .polaroid{transform:rotate(-1.8deg)}
+.galeria .item:nth-child(even) .polaroid{transform:rotate(1.6deg)}
+.galeria .item[hidden]{display:none}
+.coracao{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;border:3px solid var(--borda);background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--borda);font-size:1.3rem;line-height:1;color:var(--vermelho)}
+.coracao[aria-pressed="true"]{background:#FFD6D8}
+.item-acoes{display:flex;justify-content:center;padding:0 0 14px}
+.fav-barra{display:none;margin:30px auto 0;text-align:center}
+.fav-barra.on{display:block}
+
+/* ---------- passos ---------- */
+.passos{display:grid;gap:22px;counter-reset:p}
+@media (min-width:860px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passo{position:relative;padding-top:38px}
+.passo .num{position:absolute;top:-24px;left:20px;width:56px;height:56px;border-radius:50%;background:var(--amarelo);border:3px solid var(--borda);display:grid;place-items:center;font-family:"Fredoka";font-weight:700;font-size:1.6rem;box-shadow:0 4px 0 var(--borda)}
+.passo:nth-child(2) .num{background:var(--vermelho);color:#fff}
+.passo:nth-child(3) .num{background:var(--azul);color:#fff}
+
+/* ---------- instagram ---------- */
+.insta-box{text-align:center;background:#fff;border:3px solid var(--borda);border-radius:30px;box-shadow:0 7px 0 var(--borda);padding:40px 20px;max-width:780px;margin:0 auto}
+.insta-box .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:20px}
+.insta-handles{font-weight:800;color:var(--texto-suave)}
+
+
+/* ---------- FAQ ---------- */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:14px}
+.faq details{background:#fff;border:3px solid var(--borda);border-radius:18px;box-shadow:0 4px 0 var(--borda);overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:16px 54px 16px 18px;font-family:"Fredoka";font-weight:600;font-size:1.12rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--amarelo);border:2.5px solid var(--borda);display:grid;place-items:center;font-size:1.2rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .resp{padding:0 18px 16px;color:var(--texto-suave)}
+
+/* ---------- contato ---------- */
+.contato-box{text-align:center;max-width:760px;margin:0 auto}
+.contato-lista{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px}
+.contato-lista li{background:rgba(255,255,255,.12);border:2.5px solid rgba(255,255,255,.55);border-radius:18px;padding:12px 16px;font-weight:700;font-size:1.08rem}
+.contato-lista a{color:#fff}
+@media (min-width:760px){.contato-lista{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- rodapé ---------- */
+footer{background:var(--texto);color:#F3ECFF;padding:40px 0 100px;text-align:center}
+footer .logo-txt small{color:#D7C9EE}
+footer nav ul{list-style:none;padding:0;margin:18px 0;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
+footer nav a{text-decoration:none;font-weight:700}
+footer nav a:hover{text-decoration:underline}
+footer .copy{font-size:.9rem;opacity:.85}
+
+/* ---------- flutuantes ---------- */
+.flutuantes{position:fixed;right:14px;bottom:14px;z-index:95;display:flex;flex-direction:column;gap:12px}
+.flutuantes a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--borda);box-shadow:0 4px 0 var(--borda);color:#fff}
+.flutuantes svg{width:28px;height:28px}
+.f-insta{background:linear-gradient(45deg,#F9A825,#E5262E 45%,#8E24AA)}
+.f-zap{background:var(--verde)}
+
+/* ---------- efeitos extras ---------- */
+@keyframes marcar{from{background-size:0% 42%}to{background-size:100% 42%}}
+.hero{overflow:hidden;padding-bottom:80px}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.balao{position:absolute;bottom:-140px;width:46px;height:58px;border-radius:50% 50% 48% 48%;opacity:.85;animation:subir linear infinite;border:2.5px solid var(--borda)}
+.balao::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:rgba(42,22,64,.45)}
+.balao::before{content:"";position:absolute;left:28%;top:16%;width:22%;height:24%;border-radius:50%;background:rgba(255,255,255,.55)}
+.b1{left:4%;background:var(--vermelho);animation-duration:16s;animation-delay:-2s}
+.b2{left:44%;background:var(--amarelo);width:38px;height:48px;animation-duration:19s;animation-delay:-9s}
+.b3{left:88%;background:var(--azul);animation-duration:14s;animation-delay:-5s}
+.b4{left:70%;background:var(--verde);width:34px;height:44px;animation-duration:21s;animation-delay:-14s}
+@keyframes subir{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(18px,-55vh) rotate(5deg)}100%{transform:translate(-8px,-115vh) rotate(-3deg)}}
+.foguete{position:absolute;top:18%;left:-80px;font-size:2.6rem;animation:voar 14s 2s linear infinite}
+@keyframes voar{0%{transform:translate(0,0) rotate(20deg)}22%{transform:translate(calc(100vw + 160px),-120px) rotate(20deg)}100%{transform:translate(calc(100vw + 160px),-120px) rotate(20deg)}}
+.colagem .polaroid{animation:balancar 6s ease-in-out infinite}
+.colagem .p2{animation-delay:-2s}.colagem .p3{animation-delay:-4s}
+@keyframes balancar{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.card{transition:transform .2s, box-shadow .2s}
+.card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 10px 0 var(--borda)}
+.chip{transition:transform .2s}
+.chip:hover{transform:translateY(-3px) rotate(-3deg) scale(1.05)}
+.tag:hover{animation:balancar-tag .5s ease-in-out}
+@keyframes balancar-tag{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.f-zap{position:relative}
+.f-zap::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--verde);animation:pulso 2.2s ease-out infinite}
+@keyframes pulso{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.coracao:active{transform:scale(1.25)}
+.burst{position:fixed;width:9px;height:12px;border-radius:2px;pointer-events:none;z-index:300;animation:estourar .9s ease-out forwards}
+@keyframes estourar{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+body.sem-efeitos .deco{display:none}
+body.sem-efeitos .marca{background-size:100% 42%}
+
+/* ---------- animações ---------- */
+.revelar{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+.revelar.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revelar{opacity:1;transform:none}
+  #confetes{display:none}
+  .deco{display:none}
+  .marca{background-size:100% 42%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Confetes decorativos (desligáveis pelo botão "Efeitos") -->
+<div id="confetes" aria-hidden="true"></div>
+<button class="toggle-efeitos" id="toggleEfeitos" type="button" aria-pressed="true">✨ Efeitos ligados</button>
+
+<!-- ============ 1. HEADER ============ -->
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Tio Dudu, Recreação Infantil, voltar ao início">
+      <span class="logo-icon" aria-hidden="true">🚀</span>
+      <span class="logo-txt">Tio Dudu<small>Recreação Infantil</small></span>
+    </a>
+    <a class="icon-btn" href="https://www.instagram.com/recreadortiodudu/" target="_blank" rel="noopener" aria-label="Instagram do Tio Dudu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-zap btn-sm btn-orc" data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento para recreação." href="https://wa.me/5511984898877" target="_blank" rel="noopener"><span class="longo">Pedir orçamento</span><span class="curto">Orçamento</span></a>
+    <button class="icon-btn" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#atividades">Atividades</a></li>
+      <li><a href="#pacotes">Pacotes</a></li>
+      <li><a href="#festas">Festas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ 2. HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="deco" aria-hidden="true"><span class="balao b1"></span><span class="balao b2"></span><span class="balao b3"></span><span class="balao b4"></span><span class="foguete">🚀</span></div>
+  <div class="wrap hero-grid">
+    <div class="revelar">
+      <span class="tag">RECREAÇÃO INFANTIL</span>
+      <h1>Festas que viram<br><span class="marca">momentos inesquecíveis</span></h1>
+      <p class="sub">Sou o Tio Dudu, professor de Educação Física e recreador. Levo brincadeiras, gincanas e muita alegria para a festa do seu filho, em São Paulo e na Grande SP.</p>
+      <div class="hero-btns">
+        <a class="btn btn-azul" href="#atividades">Ver atividades</a>
+        <a class="btn btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento para recreação." href="https://wa.me/5511984898877" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+          Pedir orçamento</a>
+      </div>
+      <div class="hero-info">
+        <span>📍 São Paulo e Grande SP</span>
+        <a href="https://www.instagram.com/recreadortiodudu/" target="_blank" rel="noopener">📸 @recreadortiodudu</a>
+      </div>
+    </div>
+
+    <div class="colagem revelar" aria-label="Fotos de festas do Tio Dudu">
+      <!--
+        FOTOS DO HERO: para trocar, mude o src (arquivos em img/). Exemplo:
+        <img class="foto" src="img/hero-recreacao.webp" alt="Tio Dudu brincando com crianças em uma festa" width="600" height="600" loading="eager">
+        Use arquivos .webp quadrados (ex.: 600x600). A primeira imagem da página pode ficar sem loading="lazy".
+      -->
+      <figure class="polaroid p1">
+        <img class="foto" src="img/hero-recreacao.webp" alt="Recreador da Foguete da Alegria brincando com crianças" width="279" height="279" loading="eager" decoding="async">
+        <figcaption>Recreação</figcaption>
+      </figure>
+      <figure class="polaroid p2">
+        <img class="foto" src="img/hero-colonia.webp" alt="Crianças brincando com o paraquedas colorido ao ar livre" width="279" height="279" loading="eager" decoding="async">
+        <figcaption>Colônia de férias</figcaption>
+      </figure>
+      <figure class="polaroid p3">
+        <img class="foto" src="img/hero-festa.webp" alt="Crianças reunidas em volta do bolo em uma festa de aniversário" width="279" height="279" loading="eager" decoding="async">
+        <figcaption>Festa infantil</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF3D6" d="M0 46V20c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v26Z"/></svg>
+
+<!-- ============ 3. SOBRE ============ -->
+<section class="sobre sec-amarela" id="sobre">
+  <div class="wrap sobre-grid">
+    <figure class="polaroid revelar">
+      <!--
+        FOTO DA SEÇÃO SOBRE: para usar uma foto só do Tio Dudu, troque o src e a legenda. Exemplo:
+        <img class="foto" src="img/tio-dudu.webp" alt="Tio Dudu (Carlos Eduardo), recreador infantil" width="600" height="600" loading="lazy">
+      -->
+      <img class="foto" src="img/sobre-palhacaria.webp" alt="Grupo de palhaços voluntários de hospital" width="279" height="279" loading="lazy" decoding="async">
+      <figcaption>Palhaçaria de hospital</figcaption>
+    </figure>
+    <div class="revelar">
+      <span class="tag">SOBRE O TIO DUDU</span>
+      <h2>Cuidado e alegria em cada brincadeira</h2>
+      <p>Meu nome é Carlos Eduardo, mas as crianças me chamam de Tio Dudu. Brincar é o meu trabalho, e eu levo isso a sério. Seu filho fica em boas mãos.</p>
+      <ul class="lista-prova">
+        <li><span class="ic" aria-hidden="true">🏃</span><div><strong>Professor de Educação Física</strong>Brincadeiras seguras e pensadas para cada idade.</div></li>
+        <li><span class="ic" aria-hidden="true">🚀</span><div><strong>Fundador da Foguete da Alegria</strong>Recreação e eventos na Zona Norte de São Paulo, com colônia de férias própria.</div></li>
+        <li><span class="ic" aria-hidden="true">🤡</span><div><strong>Palhaço de hospital voluntário</strong>Nos projetos Dr. Palhaço Alegria Infinita e Palhaçaria do Amor, com visitas em lugares como o NAB – Núcleo Assistencial Brasilândia. Lá aprendi a tratar cada criança com carinho e empatia.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<svg class="onda onda-topo" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF3D6" d="M0 0v26c120 22 240 22 360 0s240-22 360 0 240 22 360 0 240-22 360 0V0Z"/></svg>
+
+<!-- ============ 4. SERVIÇOS ============ -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="tag">SERVIÇOS</span>
+      <h2>Tudo para a diversão num só lugar</h2>
+      <p>Do aniversário em casa ao evento da empresa, tem brincadeira para todo mundo.</p>
+    </div>
+    <div class="grid-cards g4">
+      <article class="card revelar">
+        <div class="emoji bg-amarelo" aria-hidden="true">🎂</div>
+        <h3>Recreação em festas infantis</h3>
+        <p>Brincadeiras e gincanas para a criançada se divertir do começo ao fim da festa.</p>
+        <a class="btn btn-sm btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento de recreação para festa infantil." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Orçamento de festa infantil</a>
+      </article>
+      <article class="card revelar">
+        <div class="emoji bg-azul" aria-hidden="true">☀️</div>
+        <h3>Colônia de férias</h3>
+        <p>Colônia de férias própria, pela Foguete da Alegria. Dias cheios de atividades nas férias.</p>
+        <a class="btn btn-sm btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e quero saber sobre a colônia de férias." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Orçamento de colônia de férias</a>
+      </article>
+      <article class="card revelar">
+        <div class="emoji bg-vermelho" aria-hidden="true">🏢</div>
+        <h3>Eventos empresariais</h3>
+        <p>Recreação para os filhos dos colaboradores em festas e eventos da sua empresa.</p>
+        <a class="btn btn-sm btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento de recreação para evento empresarial." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Orçamento de evento empresarial</a>
+      </article>
+      <article class="card revelar">
+        <div class="emoji bg-verde" aria-hidden="true">💍</div>
+        <h3>Casamentos (espaço kids)</h3>
+        <p>As crianças brincam no espaço kids enquanto os adultos aproveitam a festa.</p>
+        <a class="btn btn-sm btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento de espaço kids para casamento." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Orçamento de casamento</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa "Já trabalhou com" (texto simples, sem logos) -->
+<section style="padding:10px 0 40px">
+  <div class="wrap" style="text-align:center">
+    <p class="fredoka" style="font-weight:600;font-size:1.15rem;margin-bottom:12px">Já trabalhou com</p>
+    <p style="color:var(--texto-suave);font-weight:700;max-width:820px;margin:0 auto">Alecria · Recrear Animações · Bando do Sorriso · Animadatrup · Mix Eventos · Curumim · Fit Dance · entre outros</p>
+  </div>
+</section>
+
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#1E4FD8" d="M0 46V20c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v26Z"/></svg>
+
+<!-- ============ 5. ATIVIDADES ============ -->
+<section class="sec-azul" id="atividades">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="tag">ATIVIDADES</span>
+      <h2>Brincadeiras que a criançada ama</h2>
+      <p>Cada festa é montada de acordo com a idade e o espaço.</p>
+    </div>
+    <div class="chips revelar">
+      <span class="chip">🪂 Paraquedas colorido</span>
+      <span class="chip">🏁 Gincanas</span>
+      <span class="chip">🎨 Pintura facial</span>
+      <span class="chip">✂️ Oficinas</span>
+      <span class="chip">🫶 Brincadeiras de roda</span>
+      <span class="chip">🗺️ Caça ao tesouro</span>
+    </div>
+    <p class="nota"><span class="preencher">[PREENCHER: confirmar quais atividades o Tio Dudu oferece]</span></p>
+  </div>
+</section>
+
+<svg class="onda onda-topo" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#1E4FD8" d="M0 0v26c120 22 240 22 360 0s240-22 360 0 240 22 360 0 240-22 360 0V0Z"/></svg>
+
+<!-- ============ 6. PACOTES ============ -->
+<section id="pacotes">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="tag">PACOTES</span>
+      <h2>Escolha o tamanho da diversão</h2>
+      <p>Fale comigo pelo WhatsApp e eu monto o pacote certo para a sua festa.</p>
+    </div>
+    <div class="grid-cards g3">
+      <!-- [PREENCHER] Ajuste recreadores, horas e número de crianças de cada pacote. -->
+      <article class="card pacote revelar">
+        <div class="destaque-topo">Pacote 1</div>
+        <ul>
+          <li>👤 1 recreador</li>
+          <li>⏰ 3 horas</li>
+          <li>👧 até <span class="preencher">[PREENCHER]</span> crianças</li>
+        </ul>
+        <a class="btn btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e tenho interesse no Pacote 1 (1 recreador, 3 horas)." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+      <article class="card pacote revelar">
+        <div class="destaque-topo">Pacote 2</div>
+        <ul>
+          <li>👥 <span class="preencher">[PREENCHER]</span> recreadores</li>
+          <li>⏰ <span class="preencher">[PREENCHER]</span> horas</li>
+          <li>👧 até <span class="preencher">[PREENCHER]</span> crianças</li>
+        </ul>
+        <a class="btn btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e tenho interesse no Pacote 2." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+      <article class="card pacote revelar">
+        <div class="destaque-topo">Pacote 3</div>
+        <ul>
+          <li>👥 <span class="preencher">[PREENCHER]</span> recreadores</li>
+          <li>⏰ <span class="preencher">[PREENCHER]</span> horas</li>
+          <li>👧 até <span class="preencher">[PREENCHER]</span> crianças</li>
+        </ul>
+        <a class="btn btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e tenho interesse no Pacote 3." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+    <p class="nota"><span class="preencher">[PREENCHER: regras dos pacotes]</span></p>
+  </div>
+</section>
+
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF3D6" d="M0 46V20c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v26Z"/></svg>
+
+<!-- ============ 7. FESTAS QUE JÁ FIZEMOS ============ -->
+<section class="sec-amarela" id="festas">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="tag">GALERIA</span>
+      <h2>Festas que já fizemos</h2>
+      <p>Toque no coração para salvar as que você mais gostou e peça tudo numa mensagem só.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar galeria">
+      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="filtro" type="button" data-filtro="festas" aria-pressed="false">Festas</button>
+      <button class="filtro" type="button" data-filtro="colonia" aria-pressed="false">Colônia</button>
+      <button class="filtro" type="button" data-filtro="eventos" aria-pressed="false">Eventos</button>
+    </div>
+
+    <!--
+      GALERIA: cada .item tem data-cat (festas | colonia | eventos) e data-nome (usado na mensagem do WhatsApp).
+      Para trocar a foto, mude o src e o alt da <img>. Troque também a legenda e o data-nome.
+      Para mais fotos, copie um bloco .item inteiro.
+    -->
+    <div class="galeria" id="galeria">
+      <div class="item revelar" data-cat="festas" data-nome="Aniversário">
+        <figure class="polaroid">
+          <img class="foto" src="img/hero-festa.webp" alt="Crianças em volta do bolo em uma festa de aniversário" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Aniversário nas favoritas">♡</button>
+          <figcaption>Aniversário</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="festas" data-nome="Escultura de balões">
+        <figure class="polaroid">
+          <img class="foto" src="img/g-baloes.webp" alt="Recreador entregando balões para crianças" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Escultura de balões nas favoritas">♡</button>
+          <figcaption>Escultura de balões</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="festas" data-nome="Paraquedas colorido">
+        <figure class="polaroid">
+          <img class="foto" src="img/g-paraquedas.webp" alt="Crianças fantasiadas brincando com o paraquedas colorido" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Paraquedas colorido nas favoritas">♡</button>
+          <figcaption>Paraquedas colorido</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="festas" data-nome="Animação com a criançada">
+        <figure class="polaroid">
+          <img class="foto" src="img/g-palhaco-criancas.webp" alt="Palhaço animando crianças sentadas no chão" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Animação com a criançada nas favoritas">♡</button>
+          <figcaption>Animação com a criançada</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="colonia" data-nome="Brincadeira de roda">
+        <figure class="polaroid">
+          <img class="foto" src="img/g-roda.webp" alt="Recreador sentado em roda com crianças e um balão" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Brincadeira de roda nas favoritas">♡</button>
+          <figcaption>Brincadeira de roda</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="colonia" data-nome="Brincadeiras ao ar livre">
+        <figure class="polaroid">
+          <img class="foto" src="img/hero-colonia.webp" alt="Grupo de crianças segurando o paraquedas colorido ao ar livre" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Brincadeiras ao ar livre nas favoritas">♡</button>
+          <figcaption>Brincadeiras ao ar livre</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="eventos" data-nome="Evento em empresa">
+        <figure class="polaroid">
+          <img class="foto" src="img/g-empresa.webp" alt="Palhaços com a equipe de uma empresa no escritório" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Evento em empresa nas favoritas">♡</button>
+          <figcaption>Evento em empresa</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="eventos" data-nome="Personagens">
+        <figure class="polaroid">
+          <img class="foto" src="img/g-personagens.webp" alt="Grupo de personagens fantasiados em um evento" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Personagens nas favoritas">♡</button>
+          <figcaption>Personagens</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+      <div class="item revelar" data-cat="eventos" data-nome="Festa junina">
+        <figure class="polaroid">
+          <img class="foto" src="img/g-junina.webp" alt="Palhaços em uma festa junina" width="279" height="279" loading="lazy" decoding="async">
+          <button class="coracao" type="button" aria-pressed="false" aria-label="Salvar Festa junina nas favoritas">♡</button>
+          <figcaption>Festa junina</figcaption>
+          <div class="item-acoes"><a class="btn btn-sm btn-zap quero" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Quero essa</a></div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="fav-barra" id="favBarra" aria-live="polite">
+      <p><strong id="favQtd">0</strong> favorita(s) salva(s).</p>
+      <a class="btn btn-zap" id="favEnviar" href="https://wa.me/5511984898877" target="_blank" rel="noopener">Pedir orçamento das favoritas</a>
+    </div>
+  </div>
+</section>
+
+<svg class="onda onda-topo" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF3D6" d="M0 0v26c120 22 240 22 360 0s240-22 360 0 240 22 360 0 240-22 360 0V0Z"/></svg>
+
+<!-- ============ 8. COMO FUNCIONA ============ -->
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="tag">COMO FUNCIONA</span>
+      <h2>Da ideia à festa em três passos</h2>
+    </div>
+    <div class="passos">
+      <article class="card passo revelar">
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Conte os detalhes</h3>
+        <p>Conte a data, o local e quantas crianças vão.</p>
+      </article>
+      <article class="card passo revelar">
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Escolha</h3>
+        <p>Escolha o pacote e as atividades.</p>
+      </article>
+      <article class="card passo revelar">
+        <span class="num" aria-hidden="true">3</span>
+        <h3>É festa!</h3>
+        <p>Combine os detalhes pelo WhatsApp. O Tio Dudu chega e anima a festa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. INSTAGRAM ============ -->
+<section id="instagram" style="padding-top:20px">
+  <div class="wrap">
+    <div class="insta-box revelar">
+      <span class="tag">INSTAGRAM</span>
+      <h2>Veja as festas mais recentes</h2>
+      <p class="insta-handles">@recreadortiodudu · @foguetedaalegriarecre</p>
+      <div class="btns">
+        <a class="btn btn-vermelho" href="https://www.instagram.com/recreadortiodudu/" target="_blank" rel="noopener">Abrir o Instagram</a>
+        <a class="btn btn-zap" data-msg="Oi, Tio Dudu! Vi seu site e quero conversar sobre a festa do meu filho." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. PERGUNTAS FREQUENTES ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="tag">DÚVIDAS</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq revelar">
+      <details>
+        <summary>Atende quais regiões?</summary>
+        <div class="resp"><p>São Paulo e Grande SP.</p></div>
+      </details>
+      <details>
+        <summary>Para quantas crianças?</summary>
+        <div class="resp"><p><span class="preencher">[PREENCHER: quantas crianças por recreador]</span></p></div>
+      </details>
+      <details>
+        <summary>A partir de que idade?</summary>
+        <div class="resp"><p><span class="preencher">[PREENCHER: idade mínima]</span></p></div>
+      </details>
+      <details>
+        <summary>Faz colônia de férias?</summary>
+        <div class="resp"><p>Sim, pela Foguete da Alegria. <span class="preencher">[PREENCHER: datas e detalhes]</span></p></div>
+      </details>
+      <details>
+        <summary>Como peço orçamento?</summary>
+        <div class="resp"><p>Pelo WhatsApp <a data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento para recreação." href="https://wa.me/5511984898877" target="_blank" rel="noopener">(11) 98489-8877</a>. Conte a data, o local e quantas crianças vão.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#1E4FD8" d="M0 46V20c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v26Z"/></svg>
+
+<!-- ============ 12. CONTATO ============ -->
+<section class="sec-azul" id="contato">
+  <div class="wrap contato-box revelar">
+    <span class="tag">CONTATO</span>
+    <h2>Vamos fazer a festa do seu filho?</h2>
+    <p style="color:#E6ECFF">Me chama no WhatsApp. Eu respondo e a gente monta tudo junto.</p>
+    <ul class="contato-lista">
+      <li>💬 WhatsApp<br><a data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento para recreação." href="https://wa.me/5511984898877" target="_blank" rel="noopener">(11) 98489-8877</a></li>
+      <li>📸 Instagram<br><a href="https://www.instagram.com/recreadortiodudu/" target="_blank" rel="noopener">@recreadortiodudu</a></li>
+      <li>📍 Atendimento<br>São Paulo e Grande SP</li>
+    </ul>
+    <a class="btn btn-lg" data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento para recreação." href="https://wa.me/5511984898877" target="_blank" rel="noopener">Pedir orçamento agora</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 13. RODAPÉ ============ -->
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio" style="justify-content:center;margin:0">
+      <span class="logo-icon" aria-hidden="true">🚀</span>
+      <span class="logo-txt">Tio Dudu<small>Recreação Infantil</small></span>
+    </a>
+    <nav aria-label="Rodapé">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#atividades">Atividades</a></li>
+        <li><a href="#pacotes">Pacotes</a></li>
+        <li><a href="#festas">Festas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <p class="copy">© 2026 Tio Dudu Recreação. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- Botões flutuantes -->
+<div class="flutuantes">
+  <a class="f-insta" href="https://www.instagram.com/recreadortiodudu/" target="_blank" rel="noopener" aria-label="Abrir o Instagram do Tio Dudu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a class="f-zap" data-msg="Oi, Tio Dudu! Vi seu site e quero um orçamento para recreação." href="https://wa.me/5511984898877" target="_blank" rel="noopener" aria-label="Conversar com o Tio Dudu no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  var ZAP = "https://wa.me/5511984898877";
+  function zap(msg){ return ZAP + "?text=" + encodeURIComponent(msg); }
+
+  // Todos os links com data-msg abrem o WhatsApp com a mensagem pronta
+  document.querySelectorAll("a[data-msg]").forEach(function(a){ a.href = zap(a.dataset.msg); });
+
+  // Menu hambúrguer
+  var btnMenu = document.getElementById("btnMenu"), menu = document.getElementById("menu");
+  btnMenu.addEventListener("click", function(){
+    var aberto = menu.classList.toggle("aberto");
+    btnMenu.setAttribute("aria-expanded", aberto);
+    btnMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){
+    menu.classList.remove("aberto"); btnMenu.setAttribute("aria-expanded","false");
+  });});
+
+  // Efeitos (confetes) liga/desliga, lembrando a escolha
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tog = document.getElementById("toggleEfeitos");
+  var salvo = null; try { salvo = localStorage.getItem("efeitos"); } catch(e){}
+  var ligado = salvo ? salvo === "on" : !reduz;
+  function aplicar(){
+    document.body.classList.toggle("sem-efeitos", !ligado);
+    tog.textContent = ligado ? "✨ Efeitos ligados" : "Efeitos desligados";
+    tog.setAttribute("aria-pressed", ligado);
+  }
+  tog.addEventListener("click", function(){ ligado = !ligado; try{localStorage.setItem("efeitos", ligado?"on":"off");}catch(e){} aplicar(); });
+  aplicar();
+
+  // Confetes discretos
+  var cores = ["#1E4FD8","#FFC21A","#E5262E","#1FA855","#8E24AA"];
+  var box = document.getElementById("confetes");
+  for (var i=0;i<18;i++){
+    var c = document.createElement("span");
+    c.className = "confete";
+    c.style.left = Math.random()*100 + "%";
+    c.style.background = cores[i % cores.length];
+    c.style.animationDuration = (9 + Math.random()*10) + "s";
+    c.style.animationDelay = (-Math.random()*18) + "s";
+    if (i%3===0) c.style.borderRadius = "50%";
+    box.appendChild(c);
+  }
+
+  // Estouro de confete ao tocar nos botões e no coração
+  function estouro(x,y){
+    if (!ligado || reduz) return;
+    for (var k=0;k<16;k++){
+      var d=document.createElement("span"); d.className="burst";
+      d.style.left=x+"px"; d.style.top=y+"px"; d.style.background=cores[k%cores.length];
+      var ang=Math.random()*Math.PI*2, dist=50+Math.random()*70;
+      d.style.setProperty("--dx",Math.cos(ang)*dist+"px"); d.style.setProperty("--dy",(Math.sin(ang)*dist-30)+"px");
+      d.style.setProperty("--rot",(Math.random()*720-360)+"deg");
+      document.body.appendChild(d); setTimeout(function(el){el.remove();},950,d);
+    }
+  }
+  document.addEventListener("click", function(e){
+    var alvo = e.target.closest(".btn, .coracao, .flutuantes a, .filtro");
+    if (alvo){ var r=alvo.getBoundingClientRect(); estouro(e.clientX || r.left+r.width/2, e.clientY || r.top+r.height/2); }
+  });
+
+  // Revelar ao rolar
+  var els = document.querySelectorAll(".revelar");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(ents){ ents.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("visivel"); io.unobserve(e.target);} }); }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add("visivel"); }); }
+
+  // Galeria: filtros
+  var itens = document.querySelectorAll("#galeria .item");
+  document.querySelectorAll(".filtro").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".filtro").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      var f = b.dataset.filtro;
+      itens.forEach(function(it){ it.hidden = !(f==="todos" || it.dataset.cat===f); });
+    });
+  });
+
+  // Galeria: "Quero essa" e favoritas
+  var favs = []; try { favs = JSON.parse(localStorage.getItem("favs")||"[]"); } catch(e){ favs = []; }
+  var barra = document.getElementById("favBarra"), qtd = document.getElementById("favQtd"), enviar = document.getElementById("favEnviar");
+  function atualizaFavs(){
+    qtd.textContent = favs.length;
+    barra.classList.toggle("on", favs.length>0);
+    enviar.href = zap("Oi, Tio Dudu! Vi seu site e salvei estas festas como favoritas: " + favs.join(", ") + ". Quero um orçamento.");
+    try { localStorage.setItem("favs", JSON.stringify(favs)); } catch(e){}
+  }
+  itens.forEach(function(it){
+    var nome = it.dataset.nome;
+    it.querySelector(".quero").href = zap("Oi, Tio Dudu! Vi seu site e quero uma festa como essa: " + nome + ".");
+    var cor = it.querySelector(".coracao");
+    function pinta(){ var on = favs.indexOf(nome)>-1; cor.setAttribute("aria-pressed", on); cor.textContent = on ? "♥" : "♡"; }
+    cor.addEventListener("click", function(){
+      var i = favs.indexOf(nome);
+      if (i>-1) favs.splice(i,1); else favs.push(nome);
+      pinta(); atualizaFavs();
+    });
+    pinta();
+  });
+  atualizaFavs();
+})();
+</script>
+</body>
+</html>
